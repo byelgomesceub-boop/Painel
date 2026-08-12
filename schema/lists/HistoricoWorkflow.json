@@ -1,0 +1,17 @@
+{
+  "listTechnicalName": "HistoricoWorkflow",
+  "listDisplayName": "Histórico do Fluxo",
+  "description": "Registro auditável de cada transição de status de uma boa prática. Escrita exclusiva via Power Automate (conta de serviço).",
+  "columns": [
+    { "internalName": "Title", "displayName": "Identificação do Evento", "type": "Text", "required": true, "note": "Gerado: '[ID prática] – [Tipo de Ação]'" },
+    { "internalName": "bpPraticaId", "displayName": "Prática Relacionada", "type": "Lookup", "lookupList": "BoasPraticas", "lookupField": "Title", "required": true },
+    { "internalName": "bpTipoAcao", "displayName": "Tipo de Ação", "type": "Choice", "required": true, "choices": ["Submissão", "Validação", "Devolução", "Encaminhamento", "Aprovação Técnica", "Publicação", "Destaque", "Arquivamento", "Edição"] },
+    { "internalName": "bpStatusAnterior", "displayName": "Status Anterior", "type": "Text", "required": true },
+    { "internalName": "bpStatusNovo", "displayName": "Status Novo", "type": "Text", "required": true },
+    { "internalName": "bpAtorId", "displayName": "Ator Responsável", "type": "PersonOrGroup", "required": true, "systemManaged": true },
+    { "internalName": "bpPapelAtor", "displayName": "Papel do Ator", "type": "Choice", "required": true, "choices": ["Servidor", "Moderador", "Ponto Focal", "Administrador", "Sistema"] },
+    { "internalName": "bpDataHoraEvento", "displayName": "Data/Hora do Evento", "type": "DateTime", "required": true, "systemManaged": true, "default": "utcNow()" },
+    { "internalName": "bpJustificativa", "displayName": "Justificativa/Observação", "type": "MultilineText", "required": false, "conditionalRequired": "bpTipoAcao in ('Devolução','Arquivamento')" }
+  ],
+  "writePermission": "serviceAccountOnly"
+}

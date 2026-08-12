@@ -1,0 +1,12 @@
+{
+  "listTechnicalName": "PontosFocais",
+  "listDisplayName": "Pontos Focais",
+  "description": "Mapeamento entre Diretoria e usuário(s) responsável(is) pela análise técnica. Consultada pelo fluxo FLX-BP-EncaminharPontoFocal.",
+  "columns": [
+    { "internalName": "Title", "displayName": "Identificação do Registro", "type": "Text", "required": true, "note": "Gerado automaticamente: '[Diretoria] – [Nome do Ponto Focal]'" },
+    { "internalName": "bpPontoFocalUserId", "displayName": "Ponto Focal", "type": "PersonOrGroup", "required": true },
+    { "internalName": "bpDiretoriaId", "displayName": "Diretoria", "type": "Lookup", "lookupList": "UnidadesOrganizacionais", "lookupField": "Title", "filter": "bpTipoUnidade eq 'Diretoria'", "required": true },
+    { "internalName": "bpPontoFocalAtivo", "displayName": "Ativo", "type": "Boolean", "default": true, "required": true },
+    { "internalName": "bpPontoFocalSuplenteId", "displayName": "Suplente", "type": "PersonOrGroup", "required": false }
+  ]
+}

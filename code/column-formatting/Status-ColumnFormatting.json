@@ -1,0 +1,24 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json",
+  "_comment": "Onde inserir: lista BoasPraticas > coluna bpStatusFluxo > cabeçalho da coluna > Format this column > colar este JSON > Save. Testar alternando o valor de bpStatusFluxo em um item e conferindo a cor/texto do badge na view.",
+  "elmType": "div",
+  "style": {
+    "display": "flex",
+    "align-items": "center",
+    "justify-content": "flex-start"
+  },
+  "children": [
+    {
+      "elmType": "span",
+      "txtContent": "@currentField",
+      "style": {
+        "border-radius": "12px",
+        "padding": "4px 10px",
+        "font-weight": "600",
+        "font-size": "12px",
+        "color": "=if(@currentField == 'Publicada', '#0b6a0b', if(@currentField == 'Devolvida para Ajustes', '#8a6d00', if(@currentField == 'Arquivada', '#666666', if(@currentField == 'Rascunho', '#444444', '#004e8c'))))",
+        "background-color": "=if(@currentField == 'Publicada', '#e6f4e6', if(@currentField == 'Devolvida para Ajustes', '#fff4ce', if(@currentField == 'Arquivada', '#eeeeee', if(@currentField == 'Rascunho', '#f0f0f0', '#e5f1fb'))))"
+      }
+    }
+  ]
+}

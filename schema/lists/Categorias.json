@@ -1,0 +1,30 @@
+{
+  "listTechnicalName": "Categorias",
+  "listDisplayName": "Categorias",
+  "description": "Taxonomia de categorias por área, mantida pelo Administrador sem alterar o schema da lista principal.",
+  "columns": [
+    { "internalName": "Title", "displayName": "Nome da Categoria", "type": "Text", "required": true, "native": true },
+    { "internalName": "bpArea", "displayName": "Área", "type": "Choice", "required": true, "choices": ["Boas Práticas de Gestão de Equipes", "Boas Práticas de Área Meio", "Boas Práticas de Área Fim"] },
+    { "internalName": "bpOrdemExibicao", "displayName": "Ordem de Exibição", "type": "Number", "required": false },
+    { "internalName": "bpCategoriaAtiva", "displayName": "Categoria Ativa", "type": "Boolean", "default": true, "required": true }
+  ],
+  "seedData": [
+    { "Title": "Liderança e Motivação de Equipes", "bpArea": "Boas Práticas de Gestão de Equipes", "bpOrdemExibicao": 1 },
+    { "Title": "Comunicação Interna e Integração", "bpArea": "Boas Práticas de Gestão de Equipes", "bpOrdemExibicao": 2 },
+    { "Title": "Desenvolvimento e Capacitação de Equipe", "bpArea": "Boas Práticas de Gestão de Equipes", "bpOrdemExibicao": 3 },
+    { "Title": "Gestão de Desempenho e Produtividade", "bpArea": "Boas Práticas de Gestão de Equipes", "bpOrdemExibicao": 4 },
+    { "Title": "Clima Organizacional e Bem-Estar", "bpArea": "Boas Práticas de Gestão de Equipes", "bpOrdemExibicao": 5 },
+
+    { "Title": "Gestão de Pessoas", "bpArea": "Boas Práticas de Área Meio", "bpOrdemExibicao": 10 },
+    { "Title": "Orçamento, Finanças e Logística", "bpArea": "Boas Práticas de Área Meio", "bpOrdemExibicao": 11 },
+    { "Title": "Auditoria", "bpArea": "Boas Práticas de Área Meio", "bpOrdemExibicao": 12 },
+    { "Title": "Corregedoria", "bpArea": "Boas Práticas de Área Meio", "bpOrdemExibicao": 13 },
+    { "Title": "Tecnologia da Informação", "bpArea": "Boas Práticas de Área Meio", "bpOrdemExibicao": 14 },
+    { "Title": "Comunicação", "bpArea": "Boas Práticas de Área Meio", "bpOrdemExibicao": 15 },
+    { "Title": "Governança", "bpArea": "Boas Práticas de Área Meio", "bpOrdemExibicao": 16 },
+
+    { "Title": "Benefícios", "bpArea": "Boas Práticas de Área Fim", "bpOrdemExibicao": 20 },
+    { "Title": "Relacionamento com o Cidadão", "bpArea": "Boas Práticas de Área Fim", "bpOrdemExibicao": 21 }
+  ],
+  "note": "As 5 categorias de 'Gestão de Equipes' são decisão técnica proposta — o documento-base define a área mas não suas subcategorias, ao contrário de Área Meio e Área Fim (ver docs/04-taxonomias-categorias.md). As demais 9 categorias (Área Meio + Área Fim) reproduzem literalmente o documento-base."
+}

@@ -1,0 +1,83 @@
+{
+  "_comment": "Trecho ilustrativo em Flow Definition Language (FDL) do fluxo FLX-BP-Publicacao. Cole dentro do bloco 'actions' de um fluxo criado no Power Automate (via editor de código em Peek code / exportação de solução). Substitua os GUIDs de conexão (connectionId) pelos da sua própria conexão do SharePoint ao importar.",
+  "type": "If",
+  "actions": {
+    "Confirmar_status_Validada": {
+      "type": "If",
+      "expression": {
+        "and": [
+          {
+            "equals": [
+              "@triggerOutputs()?['body/bpStatusFluxo/Value']",
+              "Validada"
+            ]
+          }
+        ]
+      },
+      "actions": {
+        "Atualizar_item_BoasPraticas": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_sharepointonline",
+              "operationId": "PatchItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+            },
+            "parameters": {
+              "dataset": "https://inss.sharepoint.com/sites/PainelBoasPraticasINSS",
+              "table": "BoasPraticas",
+              "id": "@triggerOutputs()?['body/ID']",
+              "item/bpStatusFluxo": "Publicada",
+              "item/bpDataPublicacao": "@utcNow()"
+            }
+          },
+          "runAfter": {}
+        },
+        "Criar_registro_HistoricoWorkflow": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_sharepointonline",
+              "operationId": "PostItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+            },
+            "parameters": {
+              "dataset": "https://inss.sharepoint.com/sites/PainelBoasPraticasINSS",
+              "table": "HistoricoWorkflow",
+              "item/Title": "@concat(triggerOutputs()?['body/ID'], ' - Publicação')",
+              "item/bpPraticaIdId": "@triggerOutputs()?['body/ID']",
+              "item/bpTipoAcao": "Publicação",
+              "item/bpStatusAnterior": "Validada",
+              "item/bpStatusNovo": "Publicada",
+              "item/bpPapelAtor": "Moderador",
+              "item/bpDataHoraEvento": "@utcNow()"
+            }
+          },
+          "runAfter": {
+            "Atualizar_item_BoasPraticas": ["Succeeded"]
+          }
+        }
+      },
+      "else": {
+        "actions": {
+          "Notificar_Administradores_status_invalido": {
+            "type": "OpenApiConnection",
+            "inputs": {
+              "host": {
+                "connectionName": "shared_office365",
+                "operationId": "SendEmailV2",
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+              },
+              "parameters": {
+                "emailMessage/To": "administradores-boaspraticas@inss.gov.br",
+                "emailMessage/Subject": "FLX-BP-Publicacao: tentativa de publicar item fora do status Validada",
+                "emailMessage/Body": "O item @{triggerOutputs()?['body/ID']} foi chamado para publicação, mas seu status atual é '@{triggerOutputs()?['body/bpStatusFluxo/Value']}', não 'Validada'. Nenhuma alteração foi aplicada."
+              }
+            },
+            "runAfter": {}
+          }
+        }
+      }
+    }
+  }
+}

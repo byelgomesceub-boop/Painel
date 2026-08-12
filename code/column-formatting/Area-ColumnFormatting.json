@@ -1,0 +1,19 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json",
+  "_comment": "Onde inserir: lista BoasPraticas > coluna bpArea > Format this column > colar > Save. As mesmas cores devem ser replicadas no componente compCartaoPratica do Power Apps para consistência visual entre lista e app.",
+  "elmType": "div",
+  "children": [
+    {
+      "elmType": "span",
+      "txtContent": "@currentField",
+      "style": {
+        "border-radius": "4px",
+        "padding": "4px 8px",
+        "font-weight": "600",
+        "font-size": "12px",
+        "color": "#ffffff",
+        "background-color": "=if(@currentField == 'Boas Práticas de Gestão de Equipes', '#5c2d91', if(@currentField == 'Boas Práticas de Área Meio', '#004e8c', '#0b6a0b'))"
+      }
+    }
+  ]
+}

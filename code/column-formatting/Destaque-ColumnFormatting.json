@@ -1,0 +1,26 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json",
+  "_comment": "Onde inserir: lista BoasPraticas > coluna bpDestaque (Sim/Não) > Format this column > colar > Save. Testar marcando/desmarcando bpDestaque em um item.",
+  "elmType": "div",
+  "style": { "display": "flex", "align-items": "center", "justify-content": "center" },
+  "children": [
+    {
+      "elmType": "span",
+      "style": {
+        "display": "=if(@currentField == true, 'inline-flex', 'none')",
+        "align-items": "center",
+        "gap": "4px",
+        "color": "#a8710a",
+        "font-weight": "600"
+      },
+      "children": [
+        {
+          "elmType": "span",
+          "attributes": { "iconName": "FavoriteStarFill" },
+          "style": { "color": "#a8710a" }
+        },
+        { "elmType": "span", "txtContent": "Destaque" }
+      ]
+    }
+  ]
+}

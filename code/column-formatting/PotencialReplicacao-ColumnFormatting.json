@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json",
+  "_comment": "Onde inserir: lista BoasPraticas > coluna bpPotencialReplicacao (Escolha: Baixo/Médio/Alto) > Format this column > colar > Save.",
+  "elmType": "div",
+  "style": { "display": "=if(@currentField == '', 'none', 'flex')", "align-items": "center" },
+  "children": [
+    {
+      "elmType": "span",
+      "txtContent": "=@currentField + ' potencial de replicação'",
+      "style": {
+        "border-radius": "12px",
+        "padding": "4px 10px",
+        "font-weight": "600",
+        "font-size": "12px",
+        "color": "=if(@currentField == 'Alto', '#0b6a0b', if(@currentField == 'Médio', '#8a6d00', '#8a1f11'))",
+        "background-color": "=if(@currentField == 'Alto', '#e6f4e6', if(@currentField == 'Médio', '#fff4ce', '#fdeeee'))"
+      }
+    }
+  ]
+}

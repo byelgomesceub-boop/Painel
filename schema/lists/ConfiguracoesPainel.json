@@ -1,0 +1,17 @@
+{
+  "listTechnicalName": "ConfiguracoesPainel",
+  "listDisplayName": "Configurações do Painel",
+  "description": "Parâmetros do sistema em formato chave/valor, evitando valores fixos embutidos nos fluxos e telas.",
+  "columns": [
+    { "internalName": "Title", "displayName": "Chave do Parâmetro", "type": "Text", "required": true, "native": true },
+    { "internalName": "bpValorParametro", "displayName": "Valor", "type": "Text", "required": true },
+    { "internalName": "bpDescricaoParametro", "displayName": "Descrição", "type": "MultilineText", "required": false }
+  ],
+  "seedData": [
+    { "Title": "EmailGrupoModeradores", "bpValorParametro": "moderadores-boaspraticas@inss.gov.br", "bpDescricaoParametro": "E-mail de distribuição do grupo de moderação (decisão técnica proposta — substituir pelo e-mail real do grupo institucional)" },
+    { "Title": "PontuacaoMinimaAltoPotencial", "bpValorParametro": "80", "bpDescricaoParametro": "Pontuação mínima (0-100) para classificação automática como potencial de replicação Alto" },
+    { "Title": "QtdMinimaPalavrasChave", "bpValorParametro": "3", "bpDescricaoParametro": "Quantidade mínima recomendada de palavras-chave no formulário" },
+    { "Title": "PrazoSLAValidacaoDias", "bpValorParametro": "5", "bpDescricaoParametro": "Prazo (dias úteis) para o moderador validar uma submissão" },
+    { "Title": "PrazoSLAAnaliseTecnicaDias", "bpValorParametro": "10", "bpDescricaoParametro": "Prazo (dias úteis) para o ponto focal concluir a análise técnica" }
+  ]
+}

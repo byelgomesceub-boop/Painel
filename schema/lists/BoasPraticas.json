@@ -1,0 +1,55 @@
+{
+  "listTechnicalName": "BoasPraticas",
+  "listDisplayName": "Boas Práticas",
+  "description": "Lista principal do Painel de Boas Práticas do INSS. Um item por prática submetida, do rascunho à publicação.",
+  "contentType": "CT-BoaPratica",
+  "versioningEnabled": true,
+  "itemLevelPermissions": true,
+  "columns": [
+    { "internalName": "Title", "displayName": "Nome da Ação/Solução", "type": "Text", "required": true, "native": true },
+    { "internalName": "bpServidorResponsavel", "displayName": "Servidor(es)/Equipe Responsável", "type": "PersonOrGroup", "allowMultiple": true, "required": true },
+    { "internalName": "bpNomeEquipe", "displayName": "Nome da Equipe (se coletivo)", "type": "Text", "required": false },
+    { "internalName": "bpLotacao", "displayName": "Lotação Completa", "type": "Text", "required": true },
+    { "internalName": "bpUnidadeId", "displayName": "Unidade", "type": "Lookup", "lookupList": "UnidadesOrganizacionais", "lookupField": "Title", "required": true },
+    { "internalName": "bpSuperintendenciaId", "displayName": "Superintendência", "type": "Lookup", "lookupList": "UnidadesOrganizacionais", "lookupField": "Title", "required": true },
+    { "internalName": "bpDiretoriaId", "displayName": "Diretoria", "type": "Lookup", "lookupList": "UnidadesOrganizacionais", "lookupField": "Title", "required": true },
+    { "internalName": "bpSetorServico", "displayName": "Setor/Serviço", "type": "Text", "required": false },
+
+    { "internalName": "bpArea", "displayName": "Área", "type": "Choice", "required": true, "choices": ["Boas Práticas de Gestão de Equipes", "Boas Práticas de Área Meio", "Boas Práticas de Área Fim"] },
+    { "internalName": "bpCategoriaId", "displayName": "Categoria", "type": "Lookup", "lookupList": "Categorias", "lookupField": "Title", "required": true },
+    { "internalName": "bpPalavrasChave", "displayName": "Palavras-chave", "type": "Text", "required": false, "note": "Separadas por vírgula; mínimo recomendado de 3 termos" },
+    { "internalName": "bpAbrangencia", "displayName": "Abrangência", "type": "Choice", "required": true, "choices": ["Local/Unidade", "Superintendência Regional", "Estadual", "Nacional"], "note": "Decisão técnica proposta — não definido explicitamente no documento-base" },
+
+    { "internalName": "bpContextoProblema", "displayName": "Contexto e Problema Identificado", "type": "MultilineText", "richText": true, "required": true },
+    { "internalName": "bpDescricaoSolucao", "displayName": "Descrição Objetiva da Solução", "type": "MultilineText", "richText": true, "required": true },
+    { "internalName": "bpEstrategiasImplementacao", "displayName": "Estratégias de Implementação", "type": "MultilineText", "richText": true, "required": true },
+
+    { "internalName": "bpIndicadoresResultados", "displayName": "Indicadores Quantitativos/Qualitativos", "type": "MultilineText", "required": true },
+    { "internalName": "bpEvidenciasMelhoria", "displayName": "Evidências de Melhoria", "type": "MultilineText", "required": true },
+    { "internalName": "bpGanhosEficiencia", "displayName": "Ganhos de Eficiência", "type": "MultilineText", "required": false },
+    { "internalName": "bpReducaoRetrabalho", "displayName": "Redução de Retrabalho", "type": "MultilineText", "required": false },
+    { "internalName": "bpResultadosCidadao", "displayName": "Resultados para o Cidadão", "type": "MultilineText", "required": false },
+    { "internalName": "bpOutrosImpactos", "displayName": "Outros Impactos Relevantes", "type": "MultilineText", "required": false },
+
+    { "internalName": "bpLinksComplementares", "displayName": "Links Complementares", "type": "MultilineText", "required": false, "note": "Um link por linha; validado por regex no Power Apps" },
+    { "internalName": "bpQtdEvidencias", "displayName": "Quantidade de Evidências Anexadas", "type": "Number", "required": false, "systemManaged": true },
+
+    { "internalName": "bpContatoNome", "displayName": "Nome do Contato", "type": "Text", "required": true },
+    { "internalName": "bpContatoEmail", "displayName": "E-mail Institucional", "type": "Text", "required": true, "validation": "email" },
+    { "internalName": "bpContatoTelefone", "displayName": "Telefone/Ramal", "type": "Text", "required": false },
+
+    { "internalName": "bpStatusFluxo", "displayName": "Status", "type": "Choice", "required": true, "default": "Rascunho", "choices": ["Rascunho", "Submetida", "Em Validação pelo Moderador", "Devolvida para Ajustes", "Em Análise Técnica", "Validada", "Publicada", "Arquivada"], "systemManaged": true, "note": "Alterado exclusivamente via Power Automate" },
+    { "internalName": "bpModeradorResponsavelId", "displayName": "Moderador Responsável", "type": "PersonOrGroup", "required": false, "systemManaged": true },
+    { "internalName": "bpDataSubmissao", "displayName": "Data de Submissão", "type": "DateTime", "required": false, "systemManaged": true },
+    { "internalName": "bpDataValidacaoModerador", "displayName": "Data de Validação (Moderador)", "type": "DateTime", "required": false, "systemManaged": true },
+    { "internalName": "bpPontoFocalResponsavelId", "displayName": "Ponto Focal Responsável", "type": "PersonOrGroup", "required": false, "systemManaged": true },
+    { "internalName": "bpDataAnaliseTecnica", "displayName": "Data da Análise Técnica", "type": "DateTime", "required": false, "systemManaged": true },
+    { "internalName": "bpDataPublicacao", "displayName": "Data de Publicação", "type": "DateTime", "required": false, "systemManaged": true },
+    { "internalName": "bpJustificativaDevolucao", "displayName": "Justificativa da Devolução", "type": "MultilineText", "required": false, "conditionalRequired": "bpStatusFluxo eq 'Devolvida para Ajustes'" },
+
+    { "internalName": "bpDestaque", "displayName": "Prática em Destaque", "type": "Boolean", "default": false, "systemManaged": true },
+    { "internalName": "bpPotencialReplicacao", "displayName": "Potencial de Replicação", "type": "Choice", "required": false, "choices": ["Baixo", "Médio", "Alto"] },
+    { "internalName": "bpPontuacaoReplicacao", "displayName": "Pontuação de Replicabilidade", "type": "Number", "required": false, "min": 0, "max": 100, "systemManaged": true },
+    { "internalName": "bpCriteriosReplicacao", "displayName": "Critérios de Replicação Atendidos", "type": "ChoiceMulti", "required": false, "choices": ["Simplicidade", "Baixo Custo", "Resultados Comprovados", "Adaptabilidade", "Escalabilidade", "Documentação", "Alinhamento Institucional", "Aceitação", "Sustentabilidade", "Inovação Prática"] }
+  ]
+}

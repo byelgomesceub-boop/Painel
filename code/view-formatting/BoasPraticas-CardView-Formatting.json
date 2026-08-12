@@ -1,0 +1,85 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/view-formatting.schema.json",
+  "_comment": "Onde inserir: lista BoasPraticas > crie/abra uma view (ex. 'Publicadas') > menu da view > Format current view > cole este JSON > Save. Requer as colunas Title, bpArea, bpDestaque, bpPotencialReplicacao, bpStatusFluxo, bpDataPublicacao presentes na view.",
+  "hideSelection": true,
+  "hideColumnHeader": false,
+  "rowFormatter": {
+    "elmType": "div",
+    "style": {
+      "display": "flex",
+      "flex-direction": "column",
+      "gap": "6px",
+      "padding": "12px",
+      "border-radius": "8px",
+      "border": "1px solid #e1e1e1",
+      "margin-bottom": "8px",
+      "box-shadow": "0 1px 2px rgba(0,0,0,0.08)"
+    },
+    "children": [
+      {
+        "elmType": "div",
+        "style": { "display": "flex", "justify-content": "space-between", "align-items": "center" },
+        "children": [
+          {
+            "elmType": "a",
+            "txtContent": "[$Title]",
+            "attributes": { "href": "='/sites/PainelBoasPraticasINSS/SitePages/Detalhe.aspx?id=' + @currentField.id", "target": "_self" },
+            "style": { "font-weight": "700", "font-size": "15px", "color": "#004e8c", "text-decoration": "none" }
+          },
+          {
+            "elmType": "span",
+            "style": {
+              "display": "=if([$bpDestaque] == true, 'inline', 'none')",
+              "color": "#a8710a",
+              "font-weight": "600"
+            },
+            "txtContent": "⭐ Destaque"
+          }
+        ]
+      },
+      {
+        "elmType": "div",
+        "style": { "display": "flex", "gap": "8px", "align-items": "center", "flex-wrap": "wrap" },
+        "children": [
+          {
+            "elmType": "span",
+            "txtContent": "[$bpArea]",
+            "style": {
+              "border-radius": "4px",
+              "padding": "2px 8px",
+              "font-size": "11px",
+              "font-weight": "600",
+              "color": "#ffffff",
+              "background-color": "=if([$bpArea] == 'Boas Práticas de Gestão de Equipes', '#5c2d91', if([$bpArea] == 'Boas Práticas de Área Meio', '#004e8c', '#0b6a0b'))"
+            }
+          },
+          {
+            "elmType": "span",
+            "txtContent": "[$bpStatusFluxo]",
+            "style": {
+              "border-radius": "12px",
+              "padding": "2px 8px",
+              "font-size": "11px",
+              "font-weight": "600",
+              "color": "=if([$bpStatusFluxo] == 'Publicada', '#0b6a0b', '#444444')",
+              "background-color": "=if([$bpStatusFluxo] == 'Publicada', '#e6f4e6', '#f0f0f0')"
+            }
+          },
+          {
+            "elmType": "span",
+            "style": {
+              "display": "=if([$bpPotencialReplicacao] == 'Alto', 'inline', 'none')",
+              "border-radius": "12px",
+              "padding": "2px 8px",
+              "font-size": "11px",
+              "font-weight": "600",
+              "color": "#0b6a0b",
+              "background-color": "#e6f4e6"
+            },
+            "txtContent": "🔁 Alto potencial de replicação"
+          }
+        ]
+      }
+    ]
+  }
+}

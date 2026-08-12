@@ -1,0 +1,23 @@
+{
+  "listTechnicalName": "UnidadesOrganizacionais",
+  "listDisplayName": "Unidades Organizacionais",
+  "description": "Estrutura organizacional hierárquica do INSS (Administração Central, Superintendências, Diretorias, Gerências, Unidades/APS).",
+  "columns": [
+    { "internalName": "Title", "displayName": "Nome da Unidade", "type": "Text", "required": true, "native": true },
+    { "internalName": "bpSigla", "displayName": "Sigla", "type": "Text", "required": true },
+    { "internalName": "bpTipoUnidade", "displayName": "Tipo de Unidade", "type": "Choice", "required": true, "choices": ["Administração Central", "Superintendência Regional", "Diretoria", "Gerência Executiva", "Agência/Unidade Local (APS)", "Setor"] },
+    { "internalName": "bpUnidadePaiId", "displayName": "Unidade Superior (Pai)", "type": "Lookup", "lookupList": "UnidadesOrganizacionais", "lookupField": "Title", "selfReference": true, "required": false },
+    { "internalName": "bpUnidadeAtiva", "displayName": "Unidade Ativa", "type": "Boolean", "default": true, "required": true }
+  ],
+  "seedData": [
+    { "Title": "Diretoria de Benefícios", "bpSigla": "DIRBEN", "bpTipoUnidade": "Diretoria" },
+    { "Title": "Diretoria de Atendimento", "bpSigla": "DIRAT", "bpTipoUnidade": "Diretoria" },
+    { "Title": "Diretoria de Gestão de Pessoas", "bpSigla": "DGP", "bpTipoUnidade": "Diretoria" },
+    { "Title": "Diretoria de Orçamento, Finanças e Logística", "bpSigla": "DGO", "bpTipoUnidade": "Diretoria" },
+    { "Title": "Corregedoria-Geral", "bpSigla": "COGER", "bpTipoUnidade": "Diretoria" },
+    { "Title": "Auditoria-Geral", "bpSigla": "AUDGE", "bpTipoUnidade": "Diretoria" },
+    { "Title": "Diretoria de Tecnologia da Informação", "bpSigla": "DTI", "bpTipoUnidade": "Diretoria" },
+    { "Title": "Assessoria de Comunicação Social", "bpSigla": "ASCOM", "bpTipoUnidade": "Diretoria" }
+  ],
+  "note": "Lista de estrutura organizacional-exemplo (siglas ilustrativas) — decisão técnica proposta. Deve ser validada/substituída pela relação oficial de diretorias, superintendências e unidades do INSS antes de ir a produção. Ver recomendação de sincronização automática em docs/03-listas-e-colunas.md."
+}
